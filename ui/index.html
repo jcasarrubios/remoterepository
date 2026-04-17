@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gmail Conversation Assistant</title>
+  <link rel="stylesheet" href="/ui/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Gmail Assistant</div>
+    <div class="actions">
+      <span id="status" class="status">checking…</span>
+      <button id="btn-login">Connect Gmail</button>
+      <button id="btn-sync">Sync</button>
+      <button id="btn-regen">Recluster</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <aside class="col left">
+      <section>
+        <h3>Projects</h3>
+        <ul id="projects" class="list"></ul>
+      </section>
+      <section>
+        <h3>Profiles</h3>
+        <ul id="profiles" class="list"></ul>
+      </section>
+    </aside>
+
+    <section class="col center">
+      <div class="filters">
+        <span id="filter-chip" class="chip hidden"></span>
+        <button id="clear-filters" class="link hidden">clear</button>
+      </div>
+      <ul id="threads" class="threads"></ul>
+      <article id="thread-view" class="thread-view"></article>
+    </section>
+
+    <aside class="col right">
+      <section class="uploads">
+        <h3>Context files</h3>
+        <form id="upload-form">
+          <input type="file" id="upload-input" />
+          <input type="text" id="upload-tag" placeholder="tag (optional)" />
+          <button type="submit">Upload</button>
+        </form>
+        <ul id="uploads" class="list"></ul>
+      </section>
+      <section class="draft">
+        <h3>Draft reply</h3>
+        <label>Tone
+          <select id="tone">
+            <option>professional</option>
+            <option>friendly</option>
+            <option>concise</option>
+            <option>formal</option>
+            <option>apologetic</option>
+          </select>
+        </label>
+        <textarea id="instructions" placeholder="Optional instructions for the draft..."></textarea>
+        <button id="btn-draft" disabled>Generate draft</button>
+        <textarea id="draft-body" placeholder="Draft will appear here..."></textarea>
+        <div class="row">
+          <input id="draft-to" placeholder="to" />
+          <input id="draft-subject" placeholder="subject" />
+        </div>
+        <div class="row">
+          <button id="btn-save-draft" disabled>Save as draft</button>
+          <button id="btn-send" disabled class="danger">Send</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/ui/app.js"></script>
+</body>
+</html>
